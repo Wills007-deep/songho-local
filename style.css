@@ -1,0 +1,1222 @@
+/* ============================================================
+   SONGHO – Design System inspiré de akong-online.com
+   ============================================================ */
+@import url('https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Inter:wght@300;400;500;600&display=swap');
+
+/* ── MODE SOMBRE (défaut) ── */
+:root {
+  --bg:          #0f0f0f;
+  --surface:     #1a1a1a;
+  --surface2:    #242424;
+  --border:      #2e2e2e;
+  --accent-blue: #8b93c8;
+  --text-primary:#f0ece3;
+  --text-muted:  #7a7060;
+  --text-sub:    #555;
+  --gold:        #c9a96e;
+  --green:       #4caf76;
+  --red:         #c0392b;
+
+  /* Board wood palette */
+  --wood-base:   #6b3d1e;
+  --wood-light:  #8b5030;
+  --wood-dark:   #3d200e;
+  --wood-pit:    #1e0e05;
+  --seed-color:  #f2e8d5;
+
+  /* Cultural pattern & active gradient */
+  --pattern-color: rgba(255, 255, 255, 0.038);
+  --pattern-bg: var(--bg);
+  --active-gradient-color: rgba(139, 147, 200, 0.16);
+  --pattern-svg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 60 60'%3E%3Cpath d='M0 0 L15 15 L30 0 L45 15 L60 0 L60 5 L45 20 L30 5 L15 20 L0 5 Z' fill='%23c9a96e' fill-opacity='0.05'/%3E%3Cpath d='M0 30 L15 45 L30 30 L45 45 L60 30 L60 35 L45 50 L30 35 L15 50 L0 35 Z' fill='%23c9a96e' fill-opacity='0.05'/%3E%3Cpath d='M30 12 L35 22 L25 22 Z' fill='%23c9a96e' fill-opacity='0.05'/%3E%3Cpath d='M30 42 L35 52 L25 52 Z' fill='%23c9a96e' fill-opacity='0.05'/%3E%3Cpath d='M5 22 H20 M5 26 H20 M40 22 H55 M40 26 H55' stroke='%23c9a96e' stroke-width='1.5' stroke-opacity='0.05'/%3E%3C/svg%3E");
+}
+
+/* ── MODE CLAIR ── */
+[data-theme="light"] {
+  --bg:          #f5f0e8;
+  --surface:     #ede6d8;
+  --surface2:    #e3d9c6;
+  --border:      #c8bda8;
+  --accent-blue: #5a6494;
+  --text-primary:#1a1410;
+  --text-muted:  #7a6e5a;
+  --text-sub:    #a0917a;
+  --gold:        #9a6e30;
+  --green:       #2e7d52;
+  --red:         #b03020;
+
+  /* Cultural pattern & active gradient */
+  --pattern-color: rgba(90, 100, 148, 0.085);
+  --pattern-bg: var(--bg);
+  --active-gradient-color: rgba(90, 100, 148, 0.16);
+  --pattern-svg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 60 60'%3E%3Cpath d='M0 0 L15 15 L30 0 L45 15 L60 0 L60 5 L45 20 L30 5 L15 20 L0 5 Z' fill='%239a6e30' fill-opacity='0.085'/%3E%3Cpath d='M0 30 L15 45 L30 30 L45 45 L60 30 L60 35 L45 50 L30 35 L15 50 L0 35 Z' fill='%239a6e30' fill-opacity='0.085'/%3E%3Cpath d='M30 12 L35 22 L25 22 Z' fill='%239a6e30' fill-opacity='0.085'/%3E%3Cpath d='M30 42 L35 52 L25 52 Z' fill='%239a6e30' fill-opacity='0.085'/%3E%3Cpath d='M5 22 H20 M5 26 H20 M40 22 H55 M40 26 H55' stroke='%239a6e30' stroke-width='1.5' stroke-opacity='0.085'/%3E%3C/svg%3E");
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: var(--bg);
+  color: var(--text-primary);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  transition: background-color 0.35s ease, color 0.35s ease;
+  /* Pattern culturel africain (géométrie Kente/Adinkra) – plus visible */
+  background-image: var(--pattern-svg);
+  background-repeat: repeat;
+}
+
+
+/* ── NAV ── */
+.top-nav {
+  display: flex;
+  align-items: center;
+  padding: 0 2rem;
+  height: 52px;
+  border-bottom: 1px solid var(--border);
+  gap: 2rem;
+  position: sticky;
+  top: 0;
+  background: var(--bg);
+  z-index: 100;
+}
+.nav-logo {
+  font-family: 'IM Fell English', serif;
+  font-style: italic;
+  font-size: 1.5rem;
+  color: var(--text-primary);
+  text-decoration: none;
+  margin-right: 1rem;
+}
+.nav-links { display: flex; gap: 1.5rem; flex: 1; }
+.nav-links a {
+  color: var(--text-muted);
+  text-decoration: none;
+  font-size: 0.875rem;
+  font-weight: 400;
+  transition: color .2s;
+}
+.nav-links a:hover, .nav-links a.active { color: var(--text-primary); }
+.nav-links a.active {
+  border-bottom: 2px solid var(--text-primary);
+  padding-bottom: 2px;
+}
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-left: auto;
+}
+.nav-online-dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--green);
+  display: inline-block;
+}
+.nav-icon-btn {
+  background: none; border: none; cursor: pointer;
+  color: var(--text-muted); font-size: 1rem;
+  display: flex; align-items: center; gap: .4rem;
+  transition: color .2s;
+}
+.nav-icon-btn:hover { color: var(--text-primary); }
+
+/* ── TOGGLE THÈME ── */
+.theme-toggle {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: none;
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+}
+.theme-toggle:hover {
+  border-color: var(--text-muted);
+  color: var(--text-primary);
+}
+.theme-toggle svg { width: 15px; height: 15px; }
+
+/* Transitions globales pour changement de thème */
+.top-nav, .modal-content, .drawer-content, .score-bar,
+.score-player, .floating-btn, .btn, .turn-indicator-box,
+.game-over-stats, .rules-list {
+  transition: background-color 0.35s ease, border-color 0.35s ease, color 0.35s ease;
+}
+
+
+/* ── PAGE CONTENT ── */
+.page-content {
+  flex: 1;
+  padding: 2.5rem 2rem;
+  max-width: 1040px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+/* ── SECTION LABEL ── */
+.section-label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: .12em;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+}
+
+/* ── CARD GRID ── */
+.card-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border: 1px solid var(--border);
+}
+.card-grid.single { grid-template-columns: 1fr; }
+
+.mode-card {
+  padding: 2rem 1.75rem;
+  cursor: pointer;
+  border: 1px solid var(--border);
+  transition: background .2s;
+  text-decoration: none;
+  color: inherit;
+  display: block;
+  position: relative;
+}
+.mode-card:hover { background: var(--surface); }
+.mode-card.active { background: var(--accent-blue); color: #fff; }
+.mode-card .card-icon {
+  width: 28px; height: 28px;
+  margin-bottom: 1rem;
+  opacity: .6;
+  color: inherit;
+}
+.mode-card h3 {
+  font-family: 'IM Fell English', serif;
+  font-size: 1.3rem;
+  font-weight: 400;
+  margin-bottom: .3rem;
+}
+.mode-card p {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+.mode-card.active p { color: rgba(255,255,255,.7); }
+.mode-card .card-arrow {
+  position: absolute;
+  right: 1.5rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-muted);
+  font-size: 1rem;
+}
+
+/* ── SECTION SELECTOR (Système) ── */
+.system-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border: 1px solid var(--border);
+  margin-bottom: 2.5rem;
+}
+.system-card {
+  padding: 1.5rem 2rem;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: background .2s;
+  text-align: center;
+}
+.system-card h3 { font-family: 'IM Fell English', serif; font-size: 1.2rem; font-weight: 400; }
+.system-card p  { font-size: 0.8rem; color: var(--text-muted); margin-top: .3rem; }
+.system-card.active { background: var(--accent-blue); }
+.system-card.active p { color: rgba(255,255,255,.7); }
+
+/* ── PAGE TITLE (Trouver un adversaire) ── */
+.page-eyebrow {
+  font-size: 0.72rem; font-weight: 600;
+  letter-spacing: .12em; color: var(--text-muted);
+  text-transform: uppercase; margin-bottom: .75rem;
+}
+.page-title {
+  font-family: 'IM Fell English', serif;
+  font-size: 2.8rem;
+  font-weight: 400;
+  margin-bottom: 2rem;
+  line-height: 1.1;
+}
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  color: var(--text-muted);
+  text-decoration: none;
+  font-size: .875rem;
+  margin-bottom: 1.5rem;
+  transition: color .2s;
+}
+.back-link:hover { color: var(--text-primary); }
+
+/* ── CODE DISPLAY ── */
+.code-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 2.5rem 2rem;
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+.code-box .code-label {
+  font-size: 0.72rem; font-weight: 600;
+  letter-spacing: .12em; color: var(--text-muted);
+  text-transform: uppercase; margin-bottom: 1rem;
+}
+.code-box .code-value {
+  font-family: 'IM Fell English', serif;
+  font-size: 3rem;
+  letter-spacing: .4em;
+  color: var(--text-primary);
+}
+.waiting-line {
+  display: flex; align-items: center; gap: .6rem;
+  font-size: .875rem; color: var(--text-muted);
+  margin-bottom: 2rem;
+}
+.waiting-dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--accent-blue); display: inline-block;
+  animation: pulse 1.5s ease-in-out infinite;
+}
+@keyframes pulse {
+  0%,100% { opacity: 1; } 50% { opacity: .3; }
+}
+
+/* ── INPUT ── */
+.field-group { display: flex; gap: .75rem; align-items: center; margin-bottom: 1.5rem; }
+.field-group label { font-size: .875rem; color: var(--text-muted); min-width: 120px; }
+.text-input {
+  flex: 1;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text-primary);
+  font-family: 'Inter', sans-serif;
+  font-size: 1rem;
+  padding: .75rem 1rem;
+  outline: none;
+  transition: border-color .2s;
+}
+.text-input:focus { border-color: var(--accent-blue); }
+
+/* ── BUTTONS ── */
+.btn {
+  font-family: 'Inter', sans-serif;
+  font-size: .875rem;
+  font-weight: 500;
+  padding: .6rem 1.25rem;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: background .2s, border-color .2s;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+}
+.btn:hover { background: var(--surface); border-color: #444; }
+.btn-primary {
+  background: var(--text-primary);
+  color: var(--bg);
+  border-color: var(--text-primary);
+}
+.btn-primary:hover { background: #fff; border-color: #fff; }
+.btn-ghost { border: none; color: var(--text-muted); background: transparent; }
+.btn-ghost:hover { color: var(--text-primary); background: transparent; }
+
+/* ── TURN INDICATOR ── */
+.turn-indicator-box {
+  display: inline-flex;
+  align-items: center;
+  gap: .6rem;
+  border: 1.5px solid var(--accent-blue);
+  border-radius: 2px;
+  padding: .5rem 1.5rem;
+  font-size: .82rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  margin: 1.5rem 0;
+  background: rgba(20, 20, 20, 0.45);
+}
+.turn-dot { color: var(--accent-blue); font-size: .75rem; margin-right: 2px; }
+.turn-name { 
+  color: var(--text-primary); 
+  font-family: 'IM Fell English', serif; 
+  font-weight: 700; 
+  font-style: normal; 
+  text-transform: none; 
+  font-size: 1.1rem;
+}
+
+/* ── SCORE BAR (plateau) ── */
+.score-bar {
+  display: flex;
+  width: 100%;
+  max-width: 980px;
+  background: rgba(20, 20, 20, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 4px;
+  margin-bottom: 1.5rem;
+  overflow: hidden;
+  height: 48px;
+}
+.score-player {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 1.5rem;
+  flex: 1;
+  position: relative;
+  transition: all 0.25s ease;
+}
+.score-player.left { 
+  border-right: 1px solid var(--border); 
+  border-left: 5px solid transparent;
+}
+.score-player.right { 
+  border-right: 5px solid transparent;
+}
+.score-player.active { 
+  /* Géré par gradients directionnels ci-dessous */
+}
+.score-player.left.active {
+  border-left-color: var(--accent-blue);
+  background: linear-gradient(to right, var(--active-gradient-color), transparent);
+}
+.score-player.right.active {
+  border-right-color: var(--accent-blue);
+  background: linear-gradient(to left, var(--active-gradient-color), transparent);
+}
+.score-player .player-name {
+  font-family: 'Inter', sans-serif;
+  font-size: .8rem;
+  color: var(--text-muted);
+  font-weight: 500;
+  text-transform: capitalize;
+}
+.score-player.active .player-name {
+  color: var(--text-primary);
+}
+.score-player .player-score {
+  font-family: 'IM Fell English', serif;
+  font-size: 2.8rem;
+  font-weight: 600;
+  color: var(--accent-blue);
+  opacity: 0.55;
+  transition: all 0.25s ease;
+}
+.score-player.active .player-score {
+  color: var(--accent-blue);
+  opacity: 1;
+  font-weight: 700;
+  text-shadow: 0 0 12px var(--active-gradient-color);
+}
+.player-indicator-line {
+  display: none;
+}
+.score-center {
+  display: none;
+}
+
+
+/* ============================================================
+   PLATEAU EN BOIS (skeuomorphe) – fidèle aux captures
+   ============================================================ */
+
+/* Conteneur extérieur – simule la forme pilule complète */
+.board-outer {
+  display: flex;
+  align-items: stretch;
+  width: 100%;
+  max-width: 860px;
+  margin: 0 auto;
+  background: 
+    linear-gradient(170deg, #96582f 0%, #6f3d1a 35%, #4d2710 70%, #38190a 100%);
+  border-radius: 999px;
+  padding: 1.4rem 0;
+  box-shadow:
+    0 30px 70px rgba(0,0,0,0.92),
+    inset 0 3px 6px rgba(255,255,255,0.22),
+    inset 0 -5px 14px rgba(0,0,0,0.7),
+    0 0 0 1.5px rgba(0,0,0,0.6);
+  position: relative;
+  overflow: hidden;
+}
+/* Texture grains de bois sur tout le plateau */
+.board-outer::before {
+  content: '';
+  position: absolute; inset: 0;
+  background-image:
+    repeating-linear-gradient(89deg,
+      transparent 0px, transparent 12px,
+      rgba(15,4,0,.09) 12px, rgba(15,4,0,.09) 13px),
+    repeating-linear-gradient(91deg,
+      transparent 0px, transparent 20px,
+      rgba(255,255,255,.022) 20px, rgba(255,255,255,.022) 21px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Oreilles latérales – portion arrondie avec cuvette */
+.board-ear {
+  width: 80px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  z-index: 1;
+}
+.board-ear.left { padding-left: 16px; }
+.board-ear.right { padding-right: 16px; }
+
+/* Cavité creusée ovale dans les oreilles */
+.ear-well {
+  width: 44px;
+  height: 100px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at 48% 28%, #1c0904 0%, #0c0402 55%, #050201 100%);
+  box-shadow:
+    inset 0 9px 24px rgba(0,0,0,0.99),
+    inset 0 4px 8px rgba(0,0,0,0.88),
+    inset 0 -2px 4px rgba(0,0,0,0.55);
+  border: 1px solid rgba(0,0,0,0.75);
+  display: block;
+}
+
+/* Plateau principal (zone des cases) */
+.board-wrapper {
+  flex: 1;
+  background: transparent;
+  padding: 0 0.5rem;
+  box-shadow: none;
+  position: relative;
+  z-index: 1;
+}
+.board-wrapper::before { display: none; }
+
+.board-grid { 
+  display: flex; 
+  flex-direction: column; 
+  gap: 1.15rem; 
+  position: relative; 
+}
+
+/* Zone centrale avec le logo AKÔNG */
+.board-bridge-area {
+  display: flex; 
+  align-items: center; 
+  justify-content: center; 
+  gap: 1.5rem;
+  padding: 0.1rem 0;
+}
+.board-logo {
+  font-family: 'IM Fell English', serif;
+  font-size: 1.6rem;
+  letter-spacing: .4em;
+  color: rgba(12,5,0,.8);
+  text-shadow: -1px -1px 1px rgba(0,0,0,0.7), 1px 1px 2px rgba(255,255,255,0.07);
+  user-select: none;
+  font-weight: 700;
+  margin-right: -0.4em;
+  white-space: nowrap;
+}
+.board-groove {
+  flex: 1;
+  height: 42px;
+  background: radial-gradient(ellipse at center, #160703 0%, #0c0402 80%, #040201 100%);
+  border-radius: 21px;
+  box-shadow: 
+    inset 0 6px 14px rgba(0,0,0,0.99), 
+    inset 0 2px 4px rgba(0,0,0,0.82),
+    0 1px 1px rgba(255,255,255,0.05);
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1.5px solid rgba(0,0,0,0.65);
+}
+
+
+/* Rangées */
+.board-row {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 0.75rem;
+}
+
+/* Conteneur case + label */
+.pit-container {
+  display: flex; 
+  flex-direction: column; 
+  align-items: center; 
+  gap: 0.6rem;
+  position: relative;
+}
+
+/* La rangée Nord a le badge au-dessus de la case */
+.north .pit-container {
+  flex-direction: column-reverse;
+}
+
+.pit-label {
+  display: none; /* Masqué pour ressembler exactement à la capture sans lettres encombrantes */
+}
+
+.seed-count-badge {
+  background: #181818;
+  color: var(--text-primary);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.65rem;
+  font-weight: 700;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.65);
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Cases (pits) */
+.pit {
+  width: 100%;
+  aspect-ratio: 1;
+  background: radial-gradient(ellipse at center, #220d04 0%, #0e0502 80%, #050201 100%);
+  border-radius: 12px;
+  border: 1.5px solid rgba(0,0,0,0.6);
+  box-shadow:
+    inset 0 8px 18px rgba(0,0,0,0.95),
+    inset 0 1px 2px rgba(0,0,0,0.8),
+    0 1px 1px rgba(255,255,255,0.06);
+  position: relative;
+  cursor: pointer;
+  transition: box-shadow .2s, transform .15s;
+  display: flex; 
+  align-items: center; 
+  justify-content: center;
+}
+.pit.playable:hover {
+  box-shadow:
+    inset 0 8px 20px rgba(0,0,0,.95),
+    0 0 10px rgba(139,147,200,.5);
+  transform: translateY(-2px);
+}
+.pit.disabled { cursor: not-allowed; opacity: .7; }
+.pit.capturing { animation: flash .7s ease; }
+@keyframes flash {
+  0%,100% { box-shadow: inset 0 8px 20px rgba(0,0,0,.95); }
+  50% { box-shadow: inset 0 8px 20px rgba(0,0,0,.95), 0 0 14px rgba(201,169,110,.8); }
+}
+.pit.grenier { border-color: rgba(201,169,110,.35); }
+.pit.protected { border-style: dashed; border-color: rgba(255,255,255,.15); }
+
+/* Graines */
+.seed {
+  width: 11px; height: 11px;
+  border-radius: 50%;
+  position: absolute;
+  background: radial-gradient(circle at 35% 30%, #fff 0%, #f2e8d5 40%, #cfc0a0 80%, #a89070 100%);
+  box-shadow: inset -1px -1px 2px rgba(0,0,0,.35), 0 1px 3px rgba(0,0,0,.6);
+  pointer-events: none;
+}
+.flying-seed {
+  width: 11px; height: 11px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fff 0%, #f2e8d5 40%, #cfc0a0 80%, #a89070 100%);
+  position: absolute; z-index: 100; pointer-events: none;
+  box-shadow: inset -1px -1px 2px rgba(0,0,0,.35), 0 4px 8px rgba(0,0,0,.7);
+  transition: all .2s cubic-bezier(.25,.46,.45,.94);
+}
+
+/* ── LOG ── */
+.game-log {
+  width: 100%;
+  max-width: 700px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: .75rem 1rem;
+  height: 90px;
+  overflow-y: auto;
+  font-family: monospace;
+  font-size: .8rem;
+  color: var(--text-muted);
+}
+.log-entry { margin-bottom: .3rem; padding-left: .75rem; border-left: 2px solid var(--border); line-height: 1.4; }
+.log-entry.capture { border-left-color: var(--gold); color: var(--gold); }
+.log-entry.warning  { border-left-color: var(--red);  color: #e07060; }
+.log-entry.system   { border-left-color: var(--accent-blue); color: var(--accent-blue); }
+
+/* ── CONTROLS ── */
+.controls {
+  display: flex; justify-content: space-between; align-items: center;
+  width: 100%; max-width: 700px;
+  gap: 1rem; flex-wrap: wrap; margin-top: .5rem;
+}
+.controls-left { display: flex; gap: .5rem; }
+
+/* ── MODAL ── */
+.modal-overlay {
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,.85);
+  backdrop-filter: blur(8px);
+  display: flex; align-items: center; justify-content: center;
+  z-index: 1000; opacity: 0; pointer-events: none; transition: opacity .25s;
+}
+.modal-overlay.open { opacity: 1; pointer-events: auto; }
+.modal-content {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  width: 90%; max-width: 560px;
+  max-height: 85vh; overflow-y: auto;
+  padding: 2rem 2.5rem;
+  position: relative;
+  transform: translateY(-16px);
+  transition: transform .25s;
+}
+.modal-overlay.open .modal-content { transform: translateY(0); }
+.modal-close {
+  position: absolute; top: 1rem; right: 1.25rem;
+  font-size: 1.5rem; background: none; border: none;
+  color: var(--text-muted); cursor: pointer;
+}
+.modal-close:hover { color: var(--text-primary); }
+.modal-title {
+  font-family: 'IM Fell English', serif;
+  font-size: 1.6rem; font-weight: 400;
+  margin-bottom: 1.5rem;
+  padding-bottom: .75rem;
+  border-bottom: 1px solid var(--border);
+}
+.rules-list { display: flex; flex-direction: column; gap: 1rem; }
+.rules-list h3 { font-size: .875rem; font-weight: 600; color: var(--text-primary); margin-bottom: .25rem; }
+.rules-list p  { font-size: .825rem; line-height: 1.6; color: var(--text-muted); }
+
+/* ── FIN DE PARTIE : carte premium ── */
+.game-over-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  width: min(440px, 90vw);
+  padding: 2.5rem 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+  animation: slideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Halo décoratif en fond */
+.game-over-card::before {
+  content: '';
+  position: absolute;
+  top: -60px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 260px;
+  height: 260px;
+  background: radial-gradient(circle, var(--active-gradient-color), transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+}
+.game-over-card > * { position: relative; z-index: 1; }
+
+.game-over-label {
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--accent-blue);
+  margin-bottom: 1.25rem;
+  padding: 0.25rem 0.9rem;
+  border: 1px solid var(--accent-blue);
+  border-radius: 20px;
+  display: inline-block;
+  opacity: 0.8;
+}
+.game-over-label.abandon { color: #e28743; border-color: rgba(226, 135, 67, 0.5); }
+.game-over-label.draw    { color: var(--text-muted); border-color: var(--border); }
+
+.game-over-trophy {
+  width: 72px;
+  height: 72px;
+  color: var(--gold);
+  margin-bottom: 1rem;
+  animation: trophyBounce 0.6s 0.2s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+.game-over-trophy svg { width: 100%; height: 100%; }
+.game-over-trophy.abandon { color: #e28743; }
+.game-over-trophy.draw    { color: var(--text-muted); opacity: 0.5; }
+
+.game-over-winner {
+  font-family: 'IM Fell English', serif;
+  font-size: 2.1rem;
+  font-weight: 400;
+  color: var(--text-primary);
+  line-height: 1.2;
+  margin-bottom: 0.4rem;
+}
+.game-over-reason {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  letter-spacing: 0.04em;
+  margin-bottom: 1.75rem;
+  font-style: italic;
+}
+
+.game-over-scores {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  overflow: hidden;
+  margin-bottom: 1.75rem;
+}
+.game-over-score-col {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 1rem 1.5rem;
+  gap: 0.3rem;
+}
+.game-over-score-label {
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+.game-over-score-val {
+  font-family: 'IM Fell English', serif;
+  font-size: 2.8rem;
+  font-weight: 600;
+  color: var(--accent-blue);
+  line-height: 1;
+}
+.game-over-score-divider {
+  width: 1px;
+  height: 60px;
+  background: var(--border);
+}
+
+.game-over-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  width: 100%;
+}
+.game-over-actions .btn {
+  width: 100%;
+  justify-content: center;
+}
+.game-over-actions .btn-ghost {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  padding: 0.6rem;
+}
+.game-over-actions .btn-ghost:hover { color: var(--text-primary); }
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(32px) scale(0.97); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes trophyBounce {
+  from { opacity: 0; transform: scale(0.5) translateY(10px); }
+  to   { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+
+/* ── LOBBY (distant) ── */
+.lobby-panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 2rem;
+  margin-bottom: 1.5rem;
+}
+.lobby-panel h2 {
+  font-family: 'IM Fell English', serif;
+  font-size: 1.4rem; font-weight: 400; margin-bottom: .5rem;
+}
+.lobby-panel p { font-size: .85rem; color: var(--text-muted); margin-bottom: 1.5rem; }
+
+/* Joueurs en ligne */
+.online-list-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: .75rem 1rem;
+  border: 1px solid var(--border);
+  border-bottom: none;
+  font-size: .72rem; font-weight: 600;
+  letter-spacing: .1em; color: var(--text-muted);
+  text-transform: uppercase;
+}
+.online-list-body {
+  border: 1px solid var(--border);
+  min-height: 100px;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--text-muted); font-size: .85rem;
+}
+.empty-icon { font-size: 2rem; display: block; margin-bottom: .5rem; text-align: center; }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 640px) {
+  .page-title { font-size: 2rem; }
+  .card-grid { grid-template-columns: 1fr; }
+  .system-grid { grid-template-columns: 1fr; }
+  .score-center { display: none; }
+  .board-ear { width: 46px; }
+  .board-ear .ear-well { width: 30px; height: 70px; }
+  .board-row { gap: .35rem; }
+  .top-nav { padding: 0 1rem; gap: 1rem; }
+  .nav-links { display: none; }
+}
+
+/* Boutons d'actions flottants en bas à droite (akong-online) */
+.floating-actions {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  z-index: 1000;
+}
+
+.floating-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: transparent;
+  border: 1px solid rgba(255,255,255,0.15);
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  outline: none;
+  position: relative;
+}
+
+.floating-btn:hover {
+  border-color: rgba(255,255,255,0.4);
+  color: var(--text-primary);
+  background: rgba(255,255,255,0.05);
+}
+
+.floating-btn svg {
+  width: 18px;
+  height: 18px;
+}
+
+#btn-floating-flag {
+  color: #e28743;
+  border-color: rgba(226, 135, 67, 0.35);
+}
+#btn-floating-flag:hover {
+  background: rgba(226, 135, 67, 0.08);
+  border-color: rgba(226, 135, 67, 0.6);
+  color: #ff9f59;
+}
+[data-theme="light"] #btn-floating-flag {
+  color: #c86428;
+  border-color: rgba(200, 100, 40, 0.35);
+}
+[data-theme="light"] #btn-floating-flag:hover {
+  background: rgba(200, 100, 40, 0.08);
+  border-color: rgba(200, 100, 40, 0.6);
+  color: #e67330;
+}
+
+/* Bouton menu en bas à gauche */
+.menu-action-left {
+  position: fixed;
+  bottom: 2rem;
+  left: 2rem;
+  z-index: 1000;
+}
+
+.menu-badge {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  background: var(--accent-blue);
+  color: #ffffff;
+  font-size: 0.65rem;
+  font-weight: 700;
+  min-width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1.5px solid var(--bg);
+}
+
+/* Drawer menu latéral coulissant */
+.drawer-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.65);
+  backdrop-filter: blur(4px);
+  z-index: 1100;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.drawer-overlay.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.drawer-content {
+  position: absolute;
+  left: -320px;
+  top: 0;
+  bottom: 0;
+  width: 320px;
+  background: var(--surface);
+  border-right: 1px solid var(--border);
+  padding: 2.5rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  transition: left 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 10px 0 30px rgba(0, 0, 0, 0.5);
+}
+
+.drawer-overlay.open .drawer-content {
+  left: 0;
+}
+
+.drawer-close {
+  position: absolute;
+  top: 1rem;
+  right: 1.25rem;
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  font-size: 1.5rem;
+  cursor: pointer;
+  line-height: 1;
+}
+
+.drawer-close:hover {
+  color: var(--text-primary);
+}
+
+.drawer-title {
+  font-family: 'IM Fell English', serif;
+  font-size: 1.35rem;
+  font-weight: 400;
+  margin-bottom: 0.5rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--border);
+  color: var(--text-primary);
+}
+
+.drawer-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.drawer-controls .btn {
+  justify-content: center;
+  padding: 0.6rem;
+  font-size: 0.85rem;
+}
+
+.drawer-section-title {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: -0.5rem;
+}
+
+.drawer-content .game-log {
+  flex: 1;
+  max-width: none;
+  height: auto;
+  border-radius: 4px;
+}
+
+/* Badge de score de groove */
+.store-badge {
+  background: #1b1b1b;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 4px;
+  padding: 2px 8px;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.6);
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 5;
+  pointer-events: none;
+}
+
+
+
+/* ============================================================
+   MODAL ABANDON
+   ============================================================ */
+.abandon-modal-overlay {
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,0.78);
+  backdrop-filter: blur(6px);
+  z-index: 2000;
+  display: flex; align-items: center; justify-content: center;
+  opacity: 0; pointer-events: none;
+  transition: opacity 0.22s ease;
+}
+.abandon-modal-overlay.open { opacity: 1; pointer-events: auto; }
+.abandon-modal {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 2.25rem 2rem;
+  width: 100%; max-width: 440px;
+  box-shadow: 0 24px 60px rgba(0,0,0,0.7);
+}
+.abandon-label {
+  font-size: 0.68rem; font-weight: 700;
+  letter-spacing: 0.12em; color: var(--red);
+  text-transform: uppercase; margin-bottom: 0.65rem;
+}
+.abandon-title {
+  font-family: 'IM Fell English', serif;
+  font-size: 2.1rem; font-weight: 400;
+  color: var(--text-primary);
+  margin-bottom: 0.6rem; line-height: 1.2;
+}
+.abandon-desc {
+  font-size: 0.85rem; color: var(--text-muted);
+  margin-bottom: 1.75rem; line-height: 1.5;
+}
+.abandon-choices { display: flex; flex-direction: column; border: 1px solid var(--border); }
+.abandon-choice-btn {
+  display: flex; align-items: center; gap: 1rem;
+  padding: 1.1rem 1.25rem;
+  background: var(--surface2); border: none;
+  border-bottom: 1px solid var(--border);
+  color: var(--text-primary); cursor: pointer;
+  text-align: left; width: 100%;
+  transition: background 0.15s ease;
+}
+.abandon-choice-btn:last-child { border-bottom: none; }
+.abandon-choice-btn:hover { background: var(--surface); }
+.abandon-choice-icon { width: 28px; height: 28px; flex-shrink: 0; color: var(--text-muted); display: flex; align-items: center; justify-content: center; }
+.abandon-choice-icon svg { width: 18px; height: 18px; }
+.abandon-choice-text { display: flex; flex-direction: column; gap: 0.2rem; }
+.abandon-choice-title { font-size: 1rem; font-weight: 500; }
+.abandon-choice-sub { font-size: 0.78rem; color: var(--text-muted); }
+.abandon-confirm-btns { display: flex; gap: 0.75rem; margin-bottom: 1rem; }
+.btn-abandon-cancel {
+  flex: 1; padding: 0.7rem 1rem;
+  background: none; border: 1px solid var(--border);
+  color: var(--text-primary); cursor: pointer;
+  font-family: 'Inter', sans-serif; font-size: 0.875rem; font-weight: 500;
+  transition: background 0.15s ease;
+}
+.btn-abandon-cancel:hover { background: var(--surface2); }
+.btn-abandon-confirm {
+  flex: 1; padding: 0.7rem 1rem;
+  background: #c0392b; border: none; color: #fff;
+  cursor: pointer; font-family: 'Inter', sans-serif;
+  font-size: 0.875rem; font-weight: 600;
+  border-radius: 4px; transition: opacity 0.15s ease;
+}
+.btn-abandon-confirm:hover { opacity: 0.85; }
+.abandon-back-link {
+  display: flex; align-items: center; gap: 0.4rem;
+  font-size: 0.82rem; color: var(--text-muted);
+  cursor: pointer; background: none; border: none; padding: 0;
+  font-family: 'Inter', sans-serif; transition: color 0.15s ease;
+}
+.abandon-back-link:hover { color: var(--text-primary); }
+
+/* ============================================================
+   PANEL JOURNAL DES COUPS
+   ============================================================ */
+.coups-panel {
+  position: fixed; bottom: 5.5rem; left: 2rem;
+  width: 282px; background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: 0 12px 40px rgba(0,0,0,0.55);
+  z-index: 1200; display: none;
+  flex-direction: column; max-height: 340px;
+}
+@keyframes slideUpPanel {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.coups-panel.open { display: flex; animation: slideUpPanel 0.18s ease; }
+.coups-panel-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0.6rem 0.85rem;
+  border-bottom: 1px solid var(--border); flex-shrink: 0;
+}
+.coups-panel-title {
+  font-size: 0.7rem; font-weight: 700;
+  letter-spacing: 0.1em; color: var(--text-muted); text-transform: uppercase;
+}
+.coups-panel-actions { display: flex; gap: 0.5rem; align-items: center; }
+.coups-panel-btn {
+  background: none; border: none; cursor: pointer; color: var(--text-muted);
+  display: flex; align-items: center; padding: 2px; border-radius: 3px;
+  transition: color 0.15s ease;
+}
+.coups-panel-btn:hover { color: var(--text-primary); }
+.coups-panel-btn svg { width: 14px; height: 14px; }
+.coups-table-wrapper { overflow-y: auto; flex: 1; }
+.coups-table { width: 100%; border-collapse: collapse; font-size: 0.8rem; }
+.coups-table thead tr { border-bottom: 1px solid var(--border); }
+.coups-table th {
+  padding: 0.4rem 0.85rem; text-align: left;
+  font-size: 0.62rem; font-weight: 700;
+  letter-spacing: 0.08em; color: var(--text-muted); text-transform: uppercase;
+}
+.coups-table th:first-child { width: 32px; }
+.coups-table td {
+  padding: 0.42rem 0.85rem; color: var(--text-muted);
+  border-bottom: 1px solid rgba(255,255,255,0.03);
+}
+[data-theme="light"] .coups-table td { border-bottom-color: rgba(0,0,0,0.04); }
+.coups-table td:first-child { color: var(--text-sub); font-size: 0.7rem; }
+.coups-table tr.active-row td { background: rgba(139,147,200,0.12); color: var(--text-primary); }
+.coups-table tr:last-child td { border-bottom: none; }
+
+/* ── Adaptations mode clair ── */
+[data-theme="light"] .top-nav { background: var(--bg); }
+[data-theme="light"] .floating-btn { background: rgba(0,0,0,0.06); border-color: rgba(0,0,0,0.15); }
+[data-theme="light"] .floating-btn:hover { background: rgba(0,0,0,0.1); border-color: rgba(0,0,0,0.25); }
+[data-theme="light"] .score-bar { background: rgba(0,0,0,0.06); border-color: rgba(0,0,0,0.12); }
+[data-theme="light"] .seed-count-badge { background: rgba(20,10,0,0.65); color: #f5f0e8; border-color: rgba(0,0,0,0.2); }
+[data-theme="light"] .turn-indicator-box { background: rgba(255,255,255,0.75); border-color: var(--accent-blue); }
+[data-theme="light"] .abandon-modal { box-shadow: 0 12px 40px rgba(0,0,0,0.15); }
